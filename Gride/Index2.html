@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Grid Layout</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            background-color: aquamarine;
+            gap: 5px;
+            height: 100vh;
+        }
+        header {
+            grid-column: 2 / 10;
+            grid-row: 1;
+            background-color: rgb(21, 98, 73);
+        }
+        #item-a {
+            grid-column: 3;
+            grid-row: 2;
+            background-color: rgb(152, 146, 58);
+        }
+        #item-b {
+            grid-column: 6;
+            grid-row: 3;
+            background-color: rgb(152, 146, 58);
+        }
+        #item-c {
+            grid-column: 3 / 4;
+            grid-row: 4;
+            background-color: rgb(152, 146, 58);
+        }
+        #item-d {
+            grid-column: 7 / 7;
+            grid-row: 4;
+            background-color: rgb(152, 146, 58);
+        }
+        #item-e {
+            grid-column: 2 / 4;
+            grid-row: 6 / 6;
+            background-color: rgb(152, 146, 58);
+        }
+        #item-c {
+            grid-column: 6 / 4;
+            grid-row: 4;
+            background-color: rgb(152, 146, 58);
+        }
+        #item-d {
+            grid-column: 5 / 7;
+            grid-row: 4;
+            background-color: rgb(152, 146, 58);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <section class="main-section"></section>
+    <nav></nav>
+    <article></article>
+    <aside></aside>
+    <div id="item-a"></div>
+    <div id="item-b"></div>
+    <div id="item-c"></div>
+    <div id="item-d"></div>
+    <div id="item-e"></div>
+    <div id="item-f"></div>
+    <div id="item-g"></div>
+</body>
+</html>

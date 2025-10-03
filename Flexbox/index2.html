@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>layout</title>
+    <style>
+        header{
+            display: flex;
+            background-color: blue;
+            height: 50px;
+            align-items: center;
+
+            color: aliceblue;
+
+        }
+        .caixaheader{
+            
+            height: 30px;
+            width: 8.4%;
+            
+        }
+        #caixaheader{
+            background-color: black;
+            text-align: center;
+        margin: 5px;
+        }
+        #caixa1section{
+            background-color: brown;
+            height: 200px;
+            width: 35%;
+            padding: 2px;
+
+        }
+        #caixa2section{
+            background-color: rgb(15, 15, 15);
+            height: 200px;
+            width: 64.4%;
+            padding: 2px;
+
+        }
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 2px;
+        }
+        .caixadivsection{
+            display: flex;
+            height: 50%;
+            background-color: burlywood;
+            
+        }
+        #divsection1{
+            background-color: rgb(10, 10, 10);
+            width: 40%;
+            height: 100%;
+
+        }
+        #divsection2{
+            background-color: rgb(219, 22, 22);
+            width: 60%;
+            height: 100%;
+
+        }
+        #caixaarticle1{
+       
+            width: 35%;
+            height: 50px;
+            display: flex ;
+            margin top: 5px;
+        }
+        #caixaarticle2{
+            background-color:rgb(9, 166, 114);
+            width: 65%;
+            height: 50px;
+
+        }
+
+        #divarticle1{
+            background-color:rgb(22, 172, 242);
+            width: 50%;
+            height: 50px;
+
+         }
+         #divarticle2{
+            background-color:rgb(202, 229, 27);
+            width: 20%;
+            height: 50px;
+            margin-left: 15px;
+         }
+        aside{
+            background-color:rgb(185, 36, 36);
+            width: 100%;
+            height: 80px;
+            display: flex;
+            margin-top: 5px;
+        }
+        .divaside{
+            width: 7%;
+            height: 75px;
+       
+            margin: 2px;
+        }
+        #divaside{
+            background-color: rgb(201, 201, 57);
+
+        }
+
+        footer{
+            width: 100%;
+            height: 70px;
+            background-color: rgb(79, 18, 149);
+ 
+        }
+    
+    </style>
+</head>
+<body>
+    <header>
+        <div  id="caixaheader" class="caixaheader">1</div>
+        <div class="caixaheader"></div>
+        <div class="caixaheader"></div>
+        <div class="caixaheader"></div>
+        <div class="caixaheader"></div>
+        <div  id="caixaheader" class="caixaheader">2</div>
+        <div class="caixaheader"></div>
+        <div class="caixaheader"></div>
+        <div  id="caixaheader" class="caixaheader">3</div>
+        <div  id="caixaheader" class="caixaheader">4</div>
+        <div  id="caixaheader" class="caixaheader">5</div>
+    </header>
+    <main>
+        <section id="caixa1section"></section>
+        <section id="caixa2section">
+            <div class="caixadivsection">
+                <div id="divsection1"></div>
+                <div id="divsection2"></div>
+            </div>
+            <div class="caixadivsection"></div>
+        </section>
+        <article id="caixaarticle1">
+            <div id="divarticle1" ></div>
+            <div id="divarticle2"></div>
+        </article>
+        <article id="caixaarticle2"></article>
+        <aside>
+        <div class="divaside"></div>
+        <div id="divaside" class="divaside"></div>
+        <div class="divaside"></div>
+        <div class="divaside"></div>
+        <div class="divaside"></div>
+        <div class="divaside"></div>
+        <div id="divaside" class="divaside"></div>
+        <div id="divaside" class="divaside"></div>
+        <div class="divaside"></div>
+        <div class="divaside"></div>
+        <div class="divaside"></div>
+        <div class="divaside"></div>
+        <div class="divaside"></div>
+        <div id="divaside" class="divaside"></div>
+
+        </aside>
+    </main>
+   <footer class="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutricionista - Alpha Gym</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="nav-brand">
+                    <h1>Alpha</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">INÍCIO</a></li>
+                    <li><a href="treinos.html">TREINOS</a></li>
+                    <li><a href="imc.html">CALCULADORA (IMC)</a></li>
+                    <li><a href="loja.html">LOJA</a></li>
+                    <li><a href="premium.html">ÁREA PREMIUM</a></li>
+                    <li><a href="nutricionista.html" class="active">NUTRICIONISTA</a></li>
+                    <li><a href="sobre.html">SOBRE</a></li>
+                </ul>
+                <div class="mountain-icon">▲</div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="nutritionist-section">
+            <div class="container">
+                <h1 class="nutritionist-title">CONSULTAS COM NUTRICIONISTA</h1>
+                <p class="nutritionist-subtitle">Transforme sua alimentação com orientação profissional personalizada</p>
+
+                <!-- Informações sobre consultas -->
+                <div class="info-section">
+                    <div class="info-content">
+                        <div class="info-text">
+                            <h2>Consultas Online Personalizadas</h2>
+                            <p>
+                                Nossos nutricionistas especializados em nutrição esportiva estão prontos para 
+                                ajudar você a alcançar seus objetivos através de uma alimentação equilibrada e 
+                                estratégica. Todas as consultas são realizadas online, oferecendo comodidade e 
+                                flexibilidade para se adequar à sua rotina.
+                            </p>
+                            
+                            <h3>O que você recebe:</h3>
+                            <ul class="benefits-list">
+                                <li>Avaliação nutricional completa</li>
+                                <li>Plano alimentar personalizado</li>
+                                <li>Orientações sobre suplementação</li>
+                                <li>Acompanhamento de resultados</li>
+                                <li>Ajustes conforme necessário</li>
+                                <li>Suporte via WhatsApp</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-image">
+                            <div class="nutritionist-avatar">
+                                <div class="avatar-icon">👩‍⚕️</div>
+                                <h4>Dra. Ana Silva</h4>
+                                <p>CRN: 12345</p>
+                                <p>Especialista em Nutrição Esportiva</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pacotes disponíveis -->
+                <div class="packages-section">
+                    <h2 class="section-title">Pacotes Disponíveis</h2>
+                    
+                    <div class="packages-grid">
+                        <div class="package-card">
+                            <div class="package-header">
+                                <h3>CONSULTA AVULSA</h3>
+                                <div class="package-price">
+                                    <span class="currency">R$</span>
+                                    <span class="amount">150</span>
+                                </div>
+                                <p class="package-description">Ideal para orientação pontual</p>
+                            </div>
+                            
+                            <div class="package-features">
+                                <ul>
+                                    <li>✓ 1 consulta de 60 minutos</li>
+                                    <li>✓ Avaliação nutricional</li>
+                                    <li>✓ Plano alimentar básico</li>
+                                    <li>✓ Orientações gerais</li>
+                                    <li>✓ Suporte por 7 dias</li>
+                                </ul>
+                            </div>
+                            
+                            <button class="btn btn-secondary package-btn" onclick="selectPackage('avulsa', 150)">ESCOLHER PACOTE</button>
+                        </div>
+
+                        <div class="package-card popular">
+                            <div class="popular-badge">MAIS PROCURADO</div>
+                            <div class="package-header">
+                                <h3>PACOTE 3 MESES</h3>
+                                <div class="package-price">
+                                    <span class="currency">R$</span>
+                                    <span class="amount">350</span>
+                                    <span class="period">/3 meses</span>
+                                </div>
+                                <p class="package-description">Acompanhamento completo</p>
+                            </div>
+                            
+                            <div class="package-features">
+                                <ul>
+                                    <li>✓ 3 consultas de 60 minutos</li>
+                                    <li>✓ Plano alimentar detalhado</li>
+                                    <li>✓ Ajustes mensais</li>
+                                    <li>✓ Receitas personalizadas</li>
+                                    <li>✓ Suporte via WhatsApp</li>
+                                    <li>✓ Relatório de progresso</li>
+                                </ul>
+                            </div>
+                            
+                            <button class="btn btn-primary package-btn" onclick="selectPackage('3meses', 350)">ESCOLHER PACOTE</button>
+                        </div>
+
+                        <div class="package-card">
+                            <div class="package-header">
+                                <h3>PACOTE 6 MESES</h3>
+                                <div class="package-price">
+                                    <span class="currency">R$</span>
+                                    <span class="amount">600</span>
+                                    <span class="period">/6 meses</span>
+                                </div>
+                                <p class="package-description">Transformação completa</p>
+                            </div>
+                            
+                            <div class="package-features">
+                                <ul>
+                                    <li>✓ 6 consultas de 60 minutos</li>
+                                    <li>✓ Plano alimentar completo</li>
+                                    <li>✓ Protocolo de suplementação</li>
+                                    <li>✓ Acompanhamento semanal</li>
+                                    <li>✓ Suporte prioritário</li>
+                                    <li>✓ Ebook de receitas</li>
+                                    <li>✓ Desconto em consultas extras</li>
+                                </ul>
+                            </div>
+                            
+                            <button class="btn btn-primary package-btn" onclick="selectPackage('6meses', 600)">ESCOLHER PACOTE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de agendamento -->
+                <div class="booking-section">
+                    <h2 class="section-title">Agendar Consulta</h2>
+                    
+                    <div class="booking-content">
+                        <form id="booking-form" class="booking-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nome">Nome Completo</label>
+                                    <input type="text" id="nome" name="nome" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">E-mail</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="telefone">WhatsApp</label>
+                                    <input type="tel" id="telefone" name="telefone" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="idade">Idade</label>
+                                    <input type="number" id="idade" name="idade" min="16" max="100" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="pacote">Pacote Escolhido</label>
+                                <select id="pacote" name="pacote" required>
+                                    <option value="">Selecione um pacote</option>
+                                    <option value="avulsa">Consulta Avulsa - R$ 150,00</option>
+                                    <option value="3meses">Pacote 3 Meses - R$ 350,00</option>
+                                    <option value="6meses">Pacote 6 Meses - R$ 600,00</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="data">Data Preferida</label>
+                                    <input type="date" id="data" name="data" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="horario">Horário Preferido</label>
+                                    <select id="horario" name="horario" required>
+                                        <option value="">Selecione um horário</option>
+                                        <option value="08:00">08:00</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="18:00">18:00</option>
+                                        <option value="19:00">19:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="objetivo">Objetivo Principal</label>
+                                <select id="objetivo" name="objetivo" required>
+                                    <option value="">Selecione seu objetivo</option>
+                                    <option value="emagrecimento">Emagrecimento</option>
+                                    <option value="ganho-massa">Ganho de Massa Muscular</option>
+                                    <option value="performance">Melhora da Performance</option>
+                                    <option value="saude">Melhora da Saúde Geral</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="observacoes">Observações (Opcional)</label>
+                                <textarea id="observacoes" name="observacoes" rows="4" placeholder="Conte-nos mais sobre seus objetivos, restrições alimentares, histórico médico, etc."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">AGENDAR CONSULTA</button>
+                        </form>
+                        
+                        <div class="booking-info">
+                            <h3>Como funciona?</h3>
+                            <div class="steps">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Agendamento</h4>
+                                        <p>Preencha o formulário e escolha data/horário</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Confirmação</h4>
+                                        <p>Receba confirmação por WhatsApp com link da consulta</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Consulta Online</h4>
+                                        <p>Participe da consulta via Google Meet ou Zoom</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h4>Plano Personalizado</h4>
+                                        <p>Receba seu plano alimentar em até 48h</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nutricionista Virtual -->
+                <div class="virtual-nutritionist">
+                    <h2 class="section-title">Nutricionista Virtual</h2>
+                    <p class="section-subtitle">Receba dicas rápidas e personalizadas sobre alimentação</p>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message bot-message">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <p>Olá! Sou a assistente virtual da Alpha Gym. Como posso ajudar você com sua alimentação hoje?</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input">
+                            <input type="text" id="chat-input" placeholder="Digite sua pergunta sobre nutrição...">
+                            <button onclick="sendMessage()">Enviar</button>
+                        </div>
+                        
+                        <div class="quick-questions">
+                            <p>Perguntas frequentes:</p>
+                            <button class="quick-btn" onclick="askQuestion('Quantas refeições devo fazer por dia?')">Quantas refeições por dia?</button>
+                            <button class="quick-btn" onclick="askQuestion('Qual a melhor proteína pós-treino?')">Proteína pós-treino?</button>
+                            <button class="quick-btn" onclick="askQuestion('Como calcular minha necessidade calórica?')">Necessidade calórica?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let selectedPackage = '';
+        let selectedPrice = 0;
+
+        function selectPackage(packageType, price) {
+            selectedPackage = packageType;
+            selectedPrice = price;
+            
+            const select = document.getElementById('pacote');
+            select.value = packageType;
+            
+            // Scroll para o formulário
+            document.querySelector('.booking-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Configurar data mínima (hoje)
+        document.getElementById('data').min = new Date().toISOString().split('T')[0];
+
+        // Manipular formulário de agendamento
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Validação simples
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = '#e74c3c';
+                } else {
+                    field.style.borderColor = '';
+                }
+            });
+            
+            if (isValid) {
+                alert(`Agendamento realizado com sucesso!
+                
+Nome: ${data.nome}
+Pacote: ${data.pacote}
+Data: ${new Date(data.data).toLocaleDateString('pt-BR')}
+Horário: ${data.horario}
+
+Você receberá uma confirmação por WhatsApp em breve.`);
+                
+                this.reset();
+            } else {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+            }
+        });
+
+        // Nutricionista Virtual
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // Simular resposta do bot
+                setTimeout(() => {
+                    const response = getBotResponse(message);
+                    addMessage(response, 'bot');
+                }, 1000);
+            }
+        }
+
+        function askQuestion(question) {
+            addMessage(question, 'user');
+            
+            setTimeout(() => {
+                const response = getBotResponse(question);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const avatar = sender === 'user' ? '👤' : '🤖';
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">
+                    <p>${text}</p>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function getBotResponse(message) {
+            const responses = {
+                'Quantas refeições devo fazer por dia?': 'Recomendo de 4 a 6 refeições por dia, distribuindo bem os nutrientes. Isso ajuda a manter o metabolismo ativo e controlar a fome.',
+                'Qual a melhor proteína pós-treino?': 'Whey protein é excelente pós-treino por sua rápida absorção. Outras opções: ovos, frango, peixe ou proteína vegetal como ervilha.',
+                'Como calcular minha necessidade calórica?': 'Use a fórmula TMB + gasto com atividades. Para cálculo preciso, recomendo uma consulta personalizada com nossa nutricionista.',
+                'default': 'Essa é uma ótima pergunta! Para uma resposta mais detalhada e personalizada, recomendo agendar uma consulta com nossa nutricionista especializada.'
+            };
+            
+            return responses[message] || responses['default'];
+        }
+
+        // Enter para enviar mensagem
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
+

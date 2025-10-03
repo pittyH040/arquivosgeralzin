@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC - Alpha Gym</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de cor para consistência */
+        :root {
+            --primary-color: #ffffff;
+            --secondary-color: #cccccc;
+            --dark-bg-color: #1a1a1a;
+            --nav-bg-color: rgba(26, 26, 26, 0.7);
+        }
+
+        /* Estilos básicos e reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            background-color: var(--dark-bg-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Header e Navegação (Reutilizado do site) --- */
+        .header {
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .alpha-text {
+            font-size: 24px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .line {
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 400;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mountain-icon .icon {
+            width: 30px;
+            height: 30px;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-bar {
+                justify-content: center;
+                flex-wrap: wrap;
+                padding: 20px 20px;
+            }
+        }
+
+        /* --- Estilos da Calculadora --- */
+        .calculator-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .calculator-container {
+            background-color: #2c2c2c;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .calculator-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: var(--secondary-color);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #444;
+            border: none;
+            border-radius: 5px;
+            color: var(--primary-color);
+            outline: none;
+            transition: background-color 0.3s;
+        }
+
+        .input-group input:focus {
+            background-color: #555;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            background-color: #3f72af;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .calculate-btn:hover {
+            background-color: #2b568e;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            border: 2px solid transparent;
+        }
+
+        .result .bmi-value {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        /* Cores das classificações do IMC */
+        .result.underweight { border-color: #ffc107; }
+        .result.normal { border-color: #28a745; }
+        .result.overweight { border-color: #ff8c00; }
+        .result.obese { border-color: #dc3545; }
+
+        .result.underweight span { color: #ffc107; }
+        .result.normal span { color: #28a745; }
+        .result.overweight span { color: #ff8c00; }
+        .result.obese span { color: #dc3545; }
+
+        .result .error {
+            color: #dc3545;
+            font-size: 16px;
+        }
+
+        .bmi-info {
+            margin-top: 30px;
+            text-align: left;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+        }
+
+        .bmi-info h4 {
+            color: var(--primary-color);
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+
+        .category {
+            font-weight: 700;
+        }
+
+        .category.underweight { color: #ffc107; }
+        .category.normal { color: #28a745; }
+        .category.overweight { color: #ff8c00; }
+        .category.obese { color: #dc3545; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav-bar">
+            <div class="logo">
+                <span class="alpha-text">Alpha</span>
+                <span class="line"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="#">Treinos</a></li>
+                <li><a href="calculadora.html">Calculadora (IMC)</a></li>
+                <li><a href="#">Loja</a></li>
+                <li><a href="#">Área Premium</a></li>
+                <li><a href="#">Nutricionista</a></li>
+                <li><a href="#">Sobre</a></li>
+            </ul>
+            <div class="mountain-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon">
+                    <path d="M12 2L1 21h22L12 2zm0 4.49L18.4 18H5.6L12 6.49z"/>
+                </svg>
+            </div>
+        </nav>
+    </header>
+
+    <main class="calculator-page">
+        <div class="calculator-container">
+            <h2 class="calculator-title">CALCULADORA DE IMC</h2>
+            <form id="bmi-form">
+                <div class="input-group">
+                    <label for="weight">Peso (kg):</label>
+                    <input type="number" id="weight" step="0.1" required>
+                </div>
+                <div class="input-group">
+                    <label for="height">Altura (m):</label>
+                    <input type="number" id="height" step="0.01" required>
+                </div>
+                <button type="submit" class="calculate-btn">CALCULAR</button>
+            </form>
+            
+            <div id="result" class="result"></div>
+
+            <div class="bmi-info">
+                <h4>O que seu IMC significa:</h4>
+                <ul class="info-list">
+                    <li><span class="category underweight">Abaixo de 18,5:</span> Abaixo do peso</li>
+                    <li><span class="category normal">18,5 a 24,9:</span> Peso normal</li>
+                    <li><span class="category overweight">25,0 a 29,9:</span> Sobrepeso</li>
+                    <li><span class="category obese">30,0 ou mais:</span> Obesidade</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('bmi-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const resultDiv = document.getElementById('result');
+
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                resultDiv.innerHTML = '<span class="error">Por favor, insira valores válidos.</span>';
+                resultDiv.className = 'result';
+                return;
+            }
+
+            const bmi = weight / (height * height);
+            const formattedBmi = bmi.toFixed(2);
+            let category = '';
+            let colorClass = '';
+
+            if (bmi < 18.5) {
+                category = 'Abaixo do Peso';
+                colorClass = 'underweight';
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = 'Peso Normal';
+                colorClass = 'normal';
+            } else if (bmi >= 25 && bmi < 30) {
+                category = 'Sobrepeso';
+                colorClass = 'overweight';
+            } else {
+                category = 'Obesidade';
+                colorClass = 'obese';
+            }
+
+            resultDiv.innerHTML = `<span class="bmi-value">Seu IMC é: ${formattedBmi}</span><br>
+                                   <span class="${colorClass}">${category}</span>`;
+            resultDiv.className = `result ${colorClass}`;
+        });
+    </script>
+</body>
+</html>

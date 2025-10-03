@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinos para Iniciantes - Alpha Gym</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="nav-brand">
+                    <h1>Alpha</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">INÍCIO</a></li>
+                    <li><a href="treinos.html" class="active">TREINOS</a></li>
+                    <li><a href="imc.html">CALCULADORA (IMC)</a></li>
+                    <li><a href="loja.html">LOJA</a></li>
+                    <li><a href="premium.html">ÁREA PREMIUM</a></li>
+                    <li><a href="nutricionista.html">NUTRICIONISTA</a></li>
+                    <li><a href="sobre.html">SOBRE</a></li>
+                </ul>
+                <div class="mountain-icon">▲</div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="training-section">
+            <div class="container">
+                <!-- Navegação das abas de treino -->
+                <div class="training-tabs">
+                    <button class="tab-button active" onclick="showTab('iniciantes')">INICIANTES</button>
+                    <button class="tab-button" onclick="showTab('intermediario')">INTERMEDIÁRIO</button>
+                    <button class="tab-button" onclick="showTab('avancado')">AVANÇADO</button>
+                </div>
+
+                <!-- Conteúdo da aba Iniciantes -->
+                <div id="iniciantes" class="tab-content active">
+                    <div class="training-content">
+                        <div class="training-left">
+                            <h1 class="training-title">Treinos para<br>Iniciantes</h1>
+                            <p class="training-description">
+                                Comece com segurança: sessões curtas, movimentos básicos
+                                e progresso constante. Nada de pressa — o foco é aprender a
+                                técnica, ganhar confiança e criar o hábito.
+                            </p>
+                            
+                            <div class="training-info">
+                                <h3>O que é um treino de iniciantes?</h3>
+                                <p>
+                                    É um programa focado em fundamentos: dominar padrões de
+                                    movimento, construir resistência gradual e aprender a respirar e
+                                    descansar. Normalmente envolve 2–4 sessões semanais, com 30–
+                                    45 minutos.
+                                </p>
+                            </div>
+
+                            <div class="training-buttons">
+                                <button class="btn btn-primary">COMEÇAR AGORA</button>
+                                <button class="btn btn-secondary">VER PLANO MENSAL</button>
+                            </div>
+                        </div>
+
+                        <div class="training-right">
+                            <div class="benefits-box">
+                                <h3>Benefícios</h3>
+                                <ul class="benefits-list">
+                                    <li>Mais energia no dia a dia e melhora do humor.</li>
+                                    <li>Fortalecimento de articulações e postura.</li>
+                                    <li>Base sólida para evoluir sem lesões.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo da aba Intermediário -->
+                <div id="intermediario" class="tab-content">
+                    <div class="training-content">
+                        <div class="training-left">
+                            <h1 class="training-title">Treinos<br>Intermediários</h1>
+                            <p class="training-description">
+                                Evolua seus treinos com exercícios mais desafiadores e técnicas avançadas.
+                                Aumente a intensidade, duração e complexidade dos movimentos para resultados superiores.
+                            </p>
+                            
+                            <div class="training-info">
+                                <h3>Exercícios Sugeridos</h3>
+                                <ul class="exercise-list">
+                                    <li>Agachamento com peso</li>
+                                    <li>Flexões diamante</li>
+                                    <li>Prancha lateral</li>
+                                    <li>Burpees</li>
+                                    <li>Mountain climbers</li>
+                                </ul>
+                                
+                                <h3>Plano Semanal</h3>
+                                <p><strong>Semana 1-2:</strong> 4 sessões/semana, 45-60 min</p>
+                                <p><strong>Semana 3-4:</strong> 5 sessões/semana, 60-75 min</p>
+                            </div>
+
+                            <div class="training-buttons">
+                                <button class="btn btn-primary">MONTE SEU TREINO PERSONALIZADO</button>
+                                <button class="btn btn-secondary">ACESSE A ÁREA PREMIUM</button>
+                            </div>
+                        </div>
+
+                        <div class="training-right">
+                            <div class="benefits-box">
+                                <h3>Benefícios</h3>
+                                <ul class="benefits-list">
+                                    <li>Aumento significativo da força muscular.</li>
+                                    <li>Melhora da resistência cardiovascular.</li>
+                                    <li>Queima de gordura mais eficiente.</li>
+                                    <li>Desenvolvimento de coordenação avançada.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo da aba Avançado -->
+                <div id="avancado" class="tab-content">
+                    <div class="training-content">
+                        <div class="training-left">
+                            <h1 class="training-title">Treinos<br>Avançados</h1>
+                            <p class="training-description">
+                                Para atletas experientes que buscam máxima performance. Treinos de alta intensidade
+                                com técnicas especializadas e periodização avançada.
+                            </p>
+                            
+                            <div class="training-info">
+                                <h3>Exercícios Sugeridos</h3>
+                                <ul class="exercise-list">
+                                    <li>Levantamento terra</li>
+                                    <li>Muscle-ups</li>
+                                    <li>Pistol squats</li>
+                                    <li>Handstand push-ups</li>
+                                    <li>Treino pliométrico</li>
+                                </ul>
+                                
+                                <h3>Plano Semanal</h3>
+                                <p><strong>Semana 1-2:</strong> 5-6 sessões/semana, 75-90 min</p>
+                                <p><strong>Semana 3-4:</strong> Periodização específica com foco em força/potência</p>
+                            </div>
+
+                            <div class="training-buttons">
+                                <button class="btn btn-primary">MONTE SEU TREINO PERSONALIZADO</button>
+                                <button class="btn btn-secondary">ACESSE A ÁREA PREMIUM</button>
+                            </div>
+                        </div>
+
+                        <div class="training-right">
+                            <div class="benefits-box">
+                                <h3>Benefícios</h3>
+                                <ul class="benefits-list">
+                                    <li>Máximo desenvolvimento de força e potência.</li>
+                                    <li>Otimização da composição corporal.</li>
+                                    <li>Performance atlética de elite.</li>
+                                    <li>Resistência mental e física superior.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showTab(tabName) {
+            // Esconder todas as abas
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            
+            // Remover classe active de todos os botões
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => button.classList.remove('active'));
+            
+            // Mostrar a aba selecionada
+            document.getElementById(tabName).classList.add('active');
+            
+            // Adicionar classe active ao botão clicado
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
+

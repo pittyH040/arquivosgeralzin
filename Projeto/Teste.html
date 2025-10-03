@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alpha Gym – Treinos para Iniciantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f0f10;            /* fundo geral */
+      --ink: #0d1217;          /* quase preto para cards escuros */
+      --paper: #ffffff;        /* branco para cards claros */
+      --accent: #d4af37;       /* dourado discreto */
+      --muted: #9aa4af;        /* texto de apoio */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+      color:#fff; background: var(--bg);
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* VIEWPORT 16:9 */
+    .viewport{ aspect-ratio: 16 / 9; width:min(1200px, 96vw); background:#000; position:relative; overflow:hidden; border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+
+    /* BACKGROUND (substitua a URL pelo seu arquivo de fundo) */
+    .bg{ position:absolute; inset:0; background:
+          linear-gradient(180deg, rgba(0,0,0,.56) 0%, rgba(0,0,0,.50) 35%, rgba(0,0,0,.55) 100%),
+          url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1600&auto=format&fit=crop');
+          background-size:cover; background-position:center; filter:saturate(1.05) contrast(1.05); }
+
+    /* NAV */
+    .nav{ position:absolute; top:18px; left:28px; right:28px; display:flex; align-items:center; gap:28px; z-index:10; }
+    .brand{ font-family:Cinzel, serif; font-weight:700; letter-spacing:.5px; font-size:26px; }
+    .menu{ display:flex; gap:28px; margin-left:24px; }
+    .menu a{ color:#eee; text-decoration:none; font-size:14px; letter-spacing:.8px; text-transform:uppercase; position:relative; opacity:.95; }
+    .menu a.active{ color:var(--accent); }
+    .menu a.active::after, .menu a:hover::after{ content:""; position:absolute; left:0; right:0; bottom:-8px; height:2px; background:currentColor; opacity:.9; }
+
+    /* HERO */
+    .hero{ position:absolute; inset:0; display:grid; grid-template-columns: 1.1fr 1fr; padding:80px 56px 56px; gap:36px; align-items:center; }
+    .title{ font-family:Cinzel, serif; font-weight:700; font-size:64px; line-height:1.0; margin:0 0 8px; }
+    .subtitle{ margin:0 0 24px; color:#dfe6ee; font-size:16px; letter-spacing:.4px; }
+    .cta{ display:flex; gap:14px; align-items:center; }
+    .btn{ background:var(--accent); color:#101317; border:none; padding:12px 18px; border-radius:10px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; cursor:pointer; }
+    .ghost{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.5); }
+
+    /* CARDS (cores invertidas conforme pedido) */
+    .card{ border-radius:16px; overflow:hidden; backdrop-filter: blur(6px); box-shadow:0 8px 18px rgba(0,0,0,.35); }
+    .card.light{ background: var(--paper); color:#0e1216; }
+    .card.dark{ background: rgba(0,0,0,.76); color:#fff; border:1px solid rgba(255,255,255,.08); }
+    .card header{ padding:16px 18px; font-weight:800; text-transform:uppercase; font-size:13px; letter-spacing:1.4px; border-bottom:1px solid rgba(0,0,0,.08); }
+    .card.light header{ border-bottom-color: rgba(0,0,0,.07); }
+    .card.dark header{ border-bottom-color: rgba(255,255,255,.12); }
+    .card .content{ padding:16px 18px; font-size:14px; line-height:1.55; color:inherit; }
+    .bullet{ display:grid; grid-template-columns:16px 1fr; gap:10px; margin:.35rem 0; align-items:baseline; }
+    .dot{ width:7px; height:7px; background:var(--accent); border-radius:50%; margin-top:.4rem; }
+
+    /* RESPONSIVO */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; align-content:start; padding:72px 24px 28px; gap:18px; }
+      .title{ font-size:44px; }
+      .menu{ gap:16px; }
+      .viewport{ width: 98vw; }
+    }
+  </style>
+</head>
+<body>
+  <main class="viewport" role="main" aria-label="Página de Treinos para Iniciantes">
+    <div class="bg" aria-hidden="true"></div>
+
+    <!-- Navegação -->
+    <nav class="nav" aria-label="principal">
+      <div class="brand">Alpha</div>
+      <div class="menu">
+        <a href="#">Início</a>
+        <a href="#" class="active">Treinos</a>
+        <a href="#">Calculadora (IMC)</a>
+        <a href="#">Loja</a>
+        <a href="#">Área Premium</a>
+        <a href="#">Nutricionista</a>
+        <a href="#">Sobre</a>
+      </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <section class="hero">
+      <div>
+        <h1 class="title">Treinos para Iniciantes</h1>
+        <p class="subtitle">Comece com segurança: sessões curtas, movimentos básicos e progresso constante. Nada de pressa — o foco é aprender a técnica, ganhar confiança e criar o hábito.</p>
+        <div class="cta">
+          <button class="btn">Começar agora</button>
+          <button class="btn ghost">Ver plano semanal</button>
+        </div>
+      </div>
+
+      <!-- Painéis laterais -->
+      <div style="display:grid; gap:16px;">
+        <!-- BENEFÍCIOS (fundo branco) -->
+        <article class="card light" aria-labelledby="beneficios-title">
+          <header id="beneficios-title">Benefícios</header>
+          <div class="content">
+            <div class="bullet"><span class="dot"></span><span>Mais energia no dia a dia e melhora do humor.</span></div>
+            <div class="bullet"><span class="dot"></span><span>Fortalecimento de articulações e postura.</span></div>
+            <div class="bullet"><span class="dot"></span><span>Base sólida para evoluir sem lesões.</span></div>
+          </div>
+        </article>
+
+        <!-- O QUE É (fundo preto) -->
+        <article class="card dark" aria-labelledby="oque-title">
+          <header id="oque-title">O que é um treino de iniciantes?</header>
+          <div class="content">
+            <p>É um programa focado em <strong>fundamentos</strong>: dominar padrões de movimento, construir resistência gradual e aprender a respirar e descansar. Normalmente envolve 2–4 sessões semanais, com 30–45 minutos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
